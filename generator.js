@@ -5,7 +5,7 @@
 
 // Configuration
 const CONFIG = {
-  PRODUCT_DISPLAY_URL: 'https://your-free-hosted-site.com/product.html', // Update after deployment
+  PRODUCT_DISPLAY_URL: 'https://UnknownDeveloper521.github.io/qrcode-generator/product.html',
   COMPRESSION_QUALITY: 0.7,
   COMPRESSION_WIDTH: 600,
   STORAGE_KEY: 'qr_products',
