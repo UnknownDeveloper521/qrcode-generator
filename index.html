@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Product QR Code Generator - Create unique QR codes for your products with ease">
+  <meta name="theme-color" content="#2563eb">
+  <title>Product QR Code Generator</title>
+  
+  <!-- Favicon (optional) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%232563eb'>⊞</text></svg>">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- QR Code Library CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode.js/1.5.3/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="header">
+      <div class="container header-content">
+        <div class="logo">
+          <span class="logo-icon">⊞</span>
+          <span>QR Code Generator</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html" title="Generate QR codes">Generator</a></li>
+          <li><a href="#products" title="View generated products">Products</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <div class="container">
+        <!-- Alerts -->
+        <div id="alertContainer"></div>
+
+        <!-- Generator Card -->
+        <div class="card">
+          <div class="card-header">
+            <h1>Create Product QR Code</h1>
+            <p>Fill in the details below to generate a unique QR code for your product</p>
+          </div>
+
+          <div class="card-body">
+            <form id="generatorForm" novalidate>
+              <!-- Product Name -->
+              <div class="form-group">
+                <label for="productName" class="form-label">
+                  Product Name <span class="required">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="productName" 
+                  name="productName"
+                  class="form-input" 
+                  placeholder="e.g., Premium Coffee Beans"
+                  required
+                >
+                <div class="form-error" id="productNameError"></div>
+              </div>
+
+              <!-- Product Description -->
+              <div class="form-group">
+                <label for="productDetails" class="form-label">
+                  Product Details <span class="required">*</span>
+                </label>
+                <textarea 
+                  id="productDetails" 
+                  name="productDetails"
+                  class="form-textarea" 
+                  placeholder="Enter product description, features, specifications, etc."
+                  required
+                ></textarea>
+                <div class="form-help">Character count: <span id="charCount">0</span>/500</div>
+                <div class="form-error" id="productDetailsError"></div>
+              </div>
+
+              <!-- Product Image Upload -->
+              <div class="form-group">
+                <label class="form-label">
+                  Product Image <span class="required">*</span>
+                </label>
+                <div class="file-upload-wrapper">
+                  <label for="productImage" class="file-input-label" id="fileLabel">
+                    <div class="icon">📷</div>
+                    <p><strong>Click to upload</strong> or drag and drop</p>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">PNG, JPG, JPEG (Max 50MB)</p>
+                  </label>
+                  <input 
+                    type="file" 
+                    id="productImage" 
+                    name="productImage"
+                    class="file-input" 
+                    accept="image/png,image/jpeg,image/jpg"
+                    required
+                  >
+                </div>
+                <div class="file-info" id="fileInfo">
+                  <div class="file-info-name" id="fileName"></div>
+                  <div class="file-info-size" id="fileSize"></div>
+                </div>
+                <div class="image-preview" id="imagePreview">
+                  <img id="previewImg" alt="Product preview">
+                </div>
+                <div class="form-error" id="productImageError"></div>
+              </div>
+
+              <!-- Form Actions -->
+              <div class="btn-group" style="margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary btn-large btn-block">
+                  Generate QR Code
+                </button>
+                <button type="reset" class="btn btn-secondary btn-large" style="flex: 1;">
+                  Clear Form
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- QR Code Output (Initially Hidden) -->
+        <div id="qrOutputContainer" style="display: none; margin-top: 2rem;">
+          <div class="card">
+            <div class="card-header">
+              <h2>Your QR Code</h2>
+            </div>
+
+            <div class="card-body">
+              <!-- QR Code Container -->
+              <div class="qr-container">
+                <div id="qrcode"></div>
+              </div>
+
+              <!-- QR Code URL -->
+              <div style="margin-top: 1.5rem;">
+                <label class="form-label">Product URL:</label>
+                <div class="qr-url" id="qrUrl"></div>
+              </div>
+
+              <!-- Instructions -->
+              <div class="qr-instructions">
+                <p>📱 <strong>Scan with your phone's camera app</strong></p>
+                <p>Your QR code is ready! Point any smartphone camera at it or use WhatsApp scanner to open the product page.</p>
+              </div>
+
+              <!-- QR Code Actions -->
+              <div class="btn-group" style="margin-top: 1.5rem;">
+                <button id="downloadQrBtn" class="btn btn-success btn-large" style="flex: 1;">
+                  📥 Download QR Code
+                </button>
+                <button id="testLinkBtn" class="btn btn-outline btn-large" style="flex: 1;">
+                  🔗 Test Link
+                </button>
+                <button id="newProductBtn" class="btn btn-secondary btn-large" style="flex: 1;">
+                  ➕ New Product
+                </button>
+              </div>
+
+              <!-- Product Details Summary -->
+              <div style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-light); border-radius: 0.5rem;">
+                <h4>Product Summary</h4>
+                <div id="productSummary"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generated Products List -->
+        <div id="productsSection" style="margin-top: 3rem;">
+          <div class="card">
+            <div class="card-header">
+              <h2>Generated Products <span id="productCount" style="color: var(--text-secondary);">(0)</span></h2>
+              <p>View and manage your previously generated QR codes</p>
+            </div>
+
+            <div class="card-body">
+              <div id="productListContainer">
+                <div class="empty-state">
+                  <div class="empty-state-icon">📭</div>
+                  <p>No products generated yet. Create your first QR code above!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Warning -->
+        <div class="alert alert-warning" style="margin-top: 2rem;">
+          <div class="alert-icon">⚠️</div>
+          <div class="alert-content">
+            <div class="alert-title">Browser Data Storage</div>
+            <p class="alert-message">
+              Product data is stored in your browser's localStorage. <strong>Clearing your browser cache or cookies will permanently delete all products.</strong> 
+              Consider downloading your QR codes before clearing browser data.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>
+          Product QR Code Generator v1.0 | 
+          Built with ❤️ | 
+          <a href="#" id="exportDataBtn" title="Export all products">Export Data</a> | 
+          <a href="#" id="clearDataBtn" title="Clear all products">Clear All</a>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="generator.js"></script>
+</body>
+</html>

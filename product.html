@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View product details">
+  <meta name="theme-color" content="#2563eb">
+  <title>Product Details</title>
+  
+  <!-- Open Graph Meta Tags for Social Sharing -->
+  <meta property="og:type" content="product">
+  <meta property="og:title" id="ogTitle" content="Product Details">
+  <meta property="og:description" id="ogDescription" content="View product details via QR code">
+  <meta property="og:image" id="ogImage" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75' fill='%232563eb'>⊞</text></svg>">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="header">
+      <div class="container header-content">
+        <div class="logo">
+          <span class="logo-icon">⊞</span>
+          <span>Product Details</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html" title="Back to generator">← Generator</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <div class="container">
+        <!-- Alerts -->
+        <div id="alertContainer"></div>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="card">
+          <div class="spinner">
+            <div class="loading"></div>
+            <div class="spinner-text">Loading product details...</div>
+          </div>
+        </div>
+
+        <!-- Product Display -->
+        <div id="productDisplay" style="display: none;">
+          <div class="product-display">
+            <!-- Product Image -->
+            <div class="product-image-wrapper" id="imageWrapper">
+              <img id="productImage" alt="Product" />
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+              <!-- Product Title -->
+              <h1 class="product-title" id="productTitle"></h1>
+
+              <!-- Product Meta Information -->
+              <div class="product-meta">
+                <div class="product-meta-item">
+                  <span class="product-meta-label">📅 Generated:</span>
+                  <span class="product-meta-value" id="productDate"></span>
+                </div>
+                <div class="product-meta-item">
+                  <span class="product-meta-label">🆔 Product ID:</span>
+                  <span class="product-meta-value" id="productId"></span>
+                </div>
+              </div>
+
+              <!-- Product Details -->
+              <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Product Details</h3>
+              <div class="product-details" id="productDetails"></div>
+
+              <!-- Actions -->
+              <div class="btn-group" style="margin-top: 2rem;">
+                <button onclick="printProduct()" class="btn btn-primary btn-large" style="flex: 1;">
+                  🖨️ Print Details
+                </button>
+                <button onclick="shareProduct()" class="btn btn-secondary btn-large" style="flex: 1;">
+                  📤 Share
+                </button>
+                <a href="index.html" class="btn btn-outline btn-large" style="flex: 1;">
+                  ➕ New QR Code
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Not Found -->
+        <div id="notFoundState" style="display: none;">
+          <div class="not-found">
+            <div class="not-found-icon">😕</div>
+            <h2>Product Not Found</h2>
+            <p>The product you're looking for could not be found. This might happen if:</p>
+            <ul style="text-align: left; margin: 1rem auto; max-width: 400px;">
+              <li>Your browser history/cache was cleared</li>
+              <li>You're using a different browser or device</li>
+              <li>The product data expired</li>
+              <li>The QR code ID is invalid</li>
+            </ul>
+            <a href="index.html" class="btn btn-primary btn-large">
+              ← Back to Generator
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>
+          Product QR Code System | 
+          <a href="index.html">Create New QR Code</a>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="product.js"></script>
+</body>
+</html>
